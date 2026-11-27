@@ -1,0 +1,171 @@
+
+
+FRONTEND DEVELOPER ROADMAP
+2. Guia Explicativo de CSS3
+Domine o estilo, regras de layout, sistemas de grid e responsividade com exemplos práticos de código.
+ Sobre este guia
+Este guia foi desenvolvido para ajudá-lo a dominar o CSS3 passo a passo. Ele cobre desde seletores básicos até os
+poderosos layouts Flexbox, CSS Grid e técnicas de responsividade. 
+1. Seletores CSS
+Os seletores definem quais elementos HTML serão estilizados. O CSS oferece seletores básicos (elemento,
+classe, ID) e seletores avançados (combinadores, pseudo-classes e pseudo-elementos).
+/* Seletor Universal */
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+/* Seletores Básicos */
+h1 { color: #2c3e50; }               /* Elemento */
+.card { background-color: #fff; }     /* Classe */
+#header { padding: 20px; }            /* ID */
+/* Combinadores */
+div > p { color: #555; }              /* Filhos diretos */
+article p { line-height: 1.6; }       /* Descendentes */
+/* Pseudo-classes e Pseudo-elementos */
+button:hover { background-color: #2980b9; }  /* Estado de hover */
+li:nth-child(odd) { background: #f9f9f9; }   /* Itens ímpares */
+p::first-letter { font-size: 120%; }        /* Primeira letra */
+2. Cores e Tipografia (Fontes)
+O CSS permite especificar cores em vários formatos (HEX, RGB, HSL) e controlar minuciosamente o tipo,
+tamanho, peso e espaçamento da fonte.
+.texto-destaque {
+    /* Formatos de Cores */
+    color: #e74c3c;                        /* Hexadecimal */
+    background-color: rgba(52, 152, 219, 0.1); /* RGB com Transparência */
+    /* Tipografia e Fontes */
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 1.2rem;                     /* Unidade relativa à raiz */
+    font-weight: 600;                      /* Semi-bold */
+    line-height: 1.5;                      /* Altura da linha */
+    letter-spacing: 0.5px;                 /* Espaçamento entre letras */
+    text-transform: uppercase;             /* Caixas de texto */
+}
+Guia de Estudos CSS3 - FrontendPágina 1 de 4
+
+3 & 4. Box Model, Margin e Padding
+Todos os elementos HTML são considerados "caixas". O Box Model consiste em: content (conteúdo), padding
+(preenchimento interno), border (borda) e margin (espamento externo).
+PropriedadeDescriçãoAfeta a área interna/externa
+content
+Área onde o texto ou imagem resideInterna
+padding
+Espaço entre o conteúdo e a bordaInterna (recebe cor de fundo)
+border
+Borda ao redor do paddingDivisória
+margin
+Espaço externo ao redor da bordaExterna (transparente)
+/* Reset do Box Model (Recomendado) */
+*, *::before, *::after {
+    box-sizing: border-box; /* O tamanho total inclui padding e border */
+}
+.box-exemplo {
+    width: 300px;
+    padding: 20px;                         /* 20px em todos os lados */
+    border: 2px solid #2980b9;             /* Largura, estilo, cor */
+    margin: 15px auto;                     /* 15px topo/base, auto nas laterais (centraliza) */
+    border-radius: 8px;                   /* Cantos arredondados */
+}
+5. Propriedade Display
+A propriedade display especifica o comportamento de renderização de um elemento na tela.
+/* Display Block: ocupa 100% da largura, força nova linha */
+.bloco { display: block; width: 100%; }
+/* Display Inline: ocupa apenas a largura do conteúdo, não aceita width/height */
+.em-linha { display: inline; color: red; }
+/* Display Inline-Block: em linha, mas aceita width, height, margin e padding */
+.badge { display: inline-block; padding: 5px 10px; width: 100px; }
+/* Esconder elemento completamente */
+.invisivel { display: none; }
+6. Posicionamento (Position)
+Define como um elemento é posicionado no fluxo do documento. As opções principais são static, relative, 
+absolute, fixed e sticky.
+Guia de Estudos CSS3 - FrontendPágina 2 de 4
+
+/* Relative: posicionado em relação à sua posição normal */
+.container-pai {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+/* Absolute: posicionado em relação ao ancestral 'position: relative' mais próximo */
+.icone-fechar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+/* Fixed: fixo em relação à janela do navegador (viewport) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+}
+/* Sticky: comporta-se como relative até atingir um ponto de rolagem, virando fixed */
+.navbar-fixa {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+7. Flexbox ⭐
+O  Flexbox (Flexible Box Layout) é um modelo unidimensional projetado para distribuir espaço e alinhar itens ao
+longo de um eixo (horizontal ou vertical).
+.flex-container {
+    display: flex;
+    flex-direction: row;                   /* row | column */
+    justify-content: space-between;        /* Alinhamento no eixo principal (flex-start, center, space-between) */
+    align-items: center;                   /* Alinhamento no eixo cruzado (stretch, center, flex-end) */
+    flex-wrap: wrap;                       /* Permite quebrar linha quando necessário */
+    gap: 15px;                             /* Espaçamento entre os itens flex */
+}
+.flex-item {
+    flex: 1;                               /* Ocupa o espaço proporcional disponível */
+    min-width: 200px;
+}
+8. CSS Grid Layout ⭐
+O  CSS Grid é um sistema de layout bidimensional poderoso que permite organizar elementos em linhas e colunas
+simultaneamente.
+Guia de Estudos CSS3 - FrontendPágina 3 de 4
+
+.grid-container {
+    display: grid;
+    /* Define 3 colunas flexíveis com largura mínima de 250px */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;                             /* Espaçamento entre linhas e colunas */
+}
+/* Exemplo com áreas nomeadas */
+.layout-site {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    grid-template-columns: 200px 1fr;
+}
+.header  { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }
+.footer  { grid-area: footer; }
+9. Responsividade e Media Queries
+Design Responsivo garante que a interface se adapte a qualquer tamanho de tela (celulares, tablets e desktops)
+utilizando conceitos Mobile-First e @media queries.
+/* Estilo padrão (Mobile-First) */
+.menu-navegacao {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+/* Tablet / Telas Médias (a partir de 768px) */
+@media (min-width: 768px) {
+    .menu-navegacao {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+}
+/* Desktop / Telas Grandes (a partir de 1024px) */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}
+Guia de Estudos CSS3 - FrontendPágina 4 de 4

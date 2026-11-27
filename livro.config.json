@@ -1,0 +1,70 @@
+{
+  "idioma": "pt-BR",
+  "titulo": "Grimório do Desenvolvedor Full Stack",
+  "subtitulo": "Do Nível 1 ao Nível 99",
+  "trilha": "HTML · CSS · JavaScript · TypeScript · Angular · C# / .NET",
+  "rodape_capa": "Forjado pelo Mestre Mago do Código · Edição 2026",
+  "cabecalho_corrente": "Grimório do Desenvolvedor Full Stack",
+  "arquivo_saida": "Grimorio-Full-Stack",
+  "total_capitulos": 29,
+
+  "autor": "Flávio de Andrade Lessa",
+  "creditos": {
+    "ano": "2026",
+    "direitos": true,
+    "extras": [
+      { "rotulo": "Revisão", "texto": "Flávio de Andrade Lessa (revisão manual)" }
+    ],
+    "nota_ia": [
+      "Este livro foi produzido com o apoio de ferramentas de inteligência artificial generativa (Claude, da Anthropic), usadas na redação dos textos, na organização do conteúdo e na elaboração dos exemplos de código.",
+      "O autor definiu o escopo e a estrutura da obra, dirigiu a produção e realizou a revisão manual do conteúdo, pelo qual assume a responsabilidade."
+    ]
+  },
+
+  "emblema": { "texto": "99", "legenda": "NÍVEL" },
+
+  "rotulos": {
+    "capitulo": "Capítulo",
+    "parte": "Parte",
+    "prologo": "Prólogo",
+    "apendice": "Apêndice",
+    "sumario": "Sumário",
+    "gabarito_secao": "Gabarito",
+    "gabarito_titulo": "Gabarito das Missões",
+    "gabarito_sub": "Confira só depois de tentar. O Mestre sabe quando você espia.",
+    "gabarito_ref": "Gabarito no Apêndice"
+  },
+
+  "partes": [
+    { "numero": "I", "titulo": "A Vila Inicial", "sub": "Fundamentos da Web", "nivel": "Níveis 1–20", "caps": [1, 2, 3, 4, 5],
+      "desc": "Todo herói começa numa vila pequena, com uma espada de madeira e muita curiosidade. Aqui você aprende como a Web funciona e domina os três elementos que sustentam qualquer página: a planta (HTML), a armadura (CSS) e a magia básica (JavaScript)." },
+    { "numero": "II", "titulo": "A Floresta dos Tipos", "sub": "TypeScript", "nivel": "Níveis 21–40", "caps": [6, 7],
+      "desc": "Na floresta, cada criatura carrega um crachá que diz o que ela é. O TypeScript põe esses crachás no seu código, e os erros que antes apareciam só na batalha passam a aparecer na sua mesa de planejamento." },
+    { "numero": "III", "titulo": "A Cidade de Angular", "sub": "O Framework", "nivel": "Níveis 41–65", "caps": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+      "desc": "Uma cidade planejada, com bairros, guildas, estradas e mensageiros. Você aprende a fundar a cidade, povoá-la de componentes, ligá-la por rotas e fazê-la conversar com o mundo exterior." },
+    { "numero": "IV", "titulo": "O Reino do C#", "sub": "Backend .NET", "nivel": "Níveis 66–80", "caps": [18, 19, 20, 21],
+      "desc": "Do outro lado da montanha fica o reino que serve os dados: uma fortaleza com muralhas, cofres e arquivos. Você aprende a língua local, constrói a API e organiza o reino em camadas." },
+    { "numero": "V", "titulo": "A Ponte de Cristal", "sub": "Sinergia Angular + C#", "nivel": "Níveis 81–92", "caps": [22, 23, 24, 25],
+      "desc": "Dois reinos, uma ponte. Aqui você firma o tratado entre eles (o contrato da API), emite os salvo-condutos (autenticação) e adota os padrões que mantêm a travessia segura e elegante." },
+    { "numero": "VI", "titulo": "A Torre do Arquimago", "sub": "Maestria", "nivel": "Níveis 93–99", "caps": [26, 27, 28, 29],
+      "desc": "No topo da torre moram a disciplina e o ofício: testes, desempenho, segurança, entrega contínua e carreira. E, no último andar, o Chefão Final: um projeto completo, do zero ao deploy." }
+  ],
+
+  "apendices": [
+    { "id": "A", "arquivo": "apendice-a-glossario.md" },
+    { "id": "B", "arquivo": "apendice-b-cheatsheets.md" },
+    { "id": "C", "arquivo": "apendice-c-entrevista.md" }
+  ],
+  "letra_apendice_gabarito": "D",
+
+  "lint": {
+    "missoes": 3,
+    "dicas_min": 2,
+    "colunas_max": 80,
+    "palavras_min": 2200,
+    "palavras_max": 9000,
+    "caps_com_roseta": [1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+    "caps_excecao": [29],
+    "proibidos": ["meuFormularo", "\\bCursoService\\b|\\bClienteService\\b"]
+  }
+}

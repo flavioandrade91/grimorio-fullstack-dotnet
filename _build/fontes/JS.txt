@@ -1,0 +1,246 @@
+
+
+FRONTEND DEVELOPER ROADMAP
+3. Guia Explicativo de JavaScript (ES6+)
+Aprenda a linguagem do ecossistema Web: lógica, estruturas de dados, métodos de array, DOM e assincronismo.
+ Sobre este guia
+Este guia aborda minuciosamente todos os conceitos essenciais do JavaScript moderno (ES6+). Ele inclui desde
+declaração de variáveis e estruturas de controle até métodos modernos de iteração em arrays, manipulação do
+DOM e programação assíncrona com Async/Await. 
+1. Variáveis (var, let, const)
+No JavaScript moderno, o uso de var é desaconselhado devido ao escopo de função e ao comportamento de
+hoisting. Utilizamos const para valores imutáveis e let para variáveis que podem ter seu valor reatribuído.
+// const: escopo de bloco, valor não reatribuível
+const PI = 3.14159;
+// PI = 3.14; // Erro: TypeError: Assignment to constant variable.
+// let: escopo de bloco, valor reatribuível
+let contador = 0;
+contador += 1; // contador agora vale 1
+if (true) {
+    let escopoBloco = "Visível apenas dentro do IF";
+    var escopoVazado = "Vaza fora do bloco IF!";
+}
+// console.log(escopoBloco); // Erro: ReferenceError
+console.log(escopoVazado); // Exibe: "Vaza fora do bloco IF!"
+2. Tipos de Dados
+JavaScript possui tipos **Primitivos** (armazenados por valor) e **Tipos de Referência / Objetos** (armazenados
+por referência em memória).
+TipoCategoriaExemplo
+String
+Primitivo
+"Olá, Dev!" ou `Nome: ${nome}`
+Number
+Primitivo
+42 ou 19.99
+Boolean
+Primitivo
+true ou false
+Undefined
+PrimitivoVariável declarada sem valor atribuído
+Null
+PrimitivoAusência intencional de valor
+Object / Array
+Referência
+{ id: 1 } ou [1, 2, 3]
+Guia de Estudos JavaScript - FrontendPágina 1 de 7
+
+const nome = "Ana";               // String
+const idade = 25;                  // Number
+const estaAtivo = true;            // Boolean
+let valorIndefinido;               // Undefined
+const nulo = null;                 // Null
+const usuario = { nome, idade };   // Object
+3. Operadores
+O JavaScript oferece operadores aritméticos, de atribuição, de comparação e lógicos. Atenção especial à
+igualdade estrita (===), que compara tipo e valor sem coerção de tipo.
+// Comparação Estrita (Recomendado) vs Igualdade Solta
+console.log(5 == "5");   // true  (Coerção automática de tipo)
+console.log(5 === "5");  // false (Compara tipo Number vs String)
+// Operadores Lógicos
+const idadeDev = 20;
+const possuiDiploma = true;
+// AND (&&), OR (||), NOT (!)
+if (idadeDev >= 18 && possuiDiploma) {
+    console.log("Apto para a vaga");
+}
+// Operador Ternário (Sintaxe enxuta de IF/ELSE)
+const statusDev = idadeDev >= 18 ? "Maior de idade" : "Menor de idade";
+4. Estruturas Condicionais (if / else / switch)
+As estruturas de controle tomam decisões no código com base em expressões booleanas.
+const nota = 85;
+if (nota >= 90) {
+    console.log("Aprovado com Excelência");
+} else if (nota >= 70) {
+    console.log("Aprovado");
+} else {
+    console.log("Reprovado");
+}
+// Switch Case
+const perfil = "admin";
+switch (perfil) {
+    case "admin":
+        console.log("Acesso total");
+        break;
+    case "editor":
+        console.log("Acesso de edição");
+        break;
+    default:
+        console.log("Acesso de leitura");
+}
+Guia de Estudos JavaScript - FrontendPágina 2 de 7
+
+5. Estruturas de Repetição (Loops)
+Loops permitem executar blocos de código repetidamente enquanto uma condição for verdadeira.
+// Loop For tradicional
+for (let i = 0; i < 3; i++) {
+    console.log(`Índice: ${i}`);
+}
+// Loop While
+let i = 0;
+while (i < 3) {
+    console.log(`While contador: ${i}`);
+    i++;
+}
+// Loop For...of (Ideal para iterar sobre valores de Arrays)
+const linguagens = ["JS", "TS", "C#"];
+for (const lang of linguagens) {
+    console.log(lang);
+}
+6. Funções (Functions & Arrow Functions)
+Funções agrupam blocos de código reutilizáveis. O ES6 introduziu as **Arrow Functions**, que possuem sintaxe
+mais curta e não vinculam seu próprio contexto de this.
+// Função Tradicional
+function somar(a, b) {
+    return a + b;
+}
+// Arrow Function
+const multiplicar = (a, b) => a * b;
+// Arrow Function com corpo estendido
+const calcularMedia = (n1, n2) => {
+    const soma = n1 + n2;
+    return soma / 2;
+};
+console.log(somar(4, 2));         // 6
+console.log(multiplicar(4, 2));   // 8
+7. Arrays ⭐
+Arrays são coleções ordenadas de elementos. Eles possuem diversos métodos nativos para inserção, remoção e
+pesquisa.
+Guia de Estudos JavaScript - FrontendPágina 3 de 7
+
+const frutas = ["Maçã", "Banana"];
+frutas.push("Laranja");     // Adiciona ao final -> ["Maçã", "Banana", "Laranja"]
+frutas.unshift("Morango");  // Adiciona ao início
+frutas.pop();               // Remove do final
+frutas.shift();             // Remove do início
+console.log(frutas.length); // Tamanho do Array
+console.log(frutas.includes("Banana")); // true
+8. Objetos ⭐
+Objetos   representam   estruturas   de   chave-valor.   O   ES6   facilitou   a   manipulação   com   **Desestruturação
+(Destructuring)** e **Spread Operator (...)**.
+const pessoa = {
+    nome: "Carlos",
+    idade: 28,
+    cidade: "São Paulo"
+};
+// Desestruturação de Objetos
+const { nome, cidade } = pessoa;
+console.log(`${nome} mora em ${cidade}`); // "Carlos mora em São Paulo"
+// Spread Operator (Clonagem e fusão)
+const pessoaAtualizada = {
+    ...pessoa,
+    profissao: "Desenvolvedor",
+    idade: 29 // Sobrescreve a idade
+};
+9. Métodos de Iteração em Arrays ⭐
+Os métodos funcionais de array são essenciais no desenvolvimento web moderno para transformar, filtrar e
+agregar dados sem mutar o array original.
+Guia de Estudos JavaScript - FrontendPágina 4 de 7
+
+const produtos = [
+    { id: 1, nome: "Teclado", preco: 150, categoria: "Periféricos" },
+    { id: 2, nome: "Mouse", preco: 80, categoria: "Periféricos" },
+    { id: 3, nome: "Monitor", preco: 900, categoria: "Vídeo" }
+];
+// 1. map(): Cria um novo array transformando os elementos
+const nomesProdutos = produtos.map(p => p.nome);
+// Output: ["Teclado", "Mouse", "Monitor"]
+// 2. filter(): Retorna um novo array apenas com itens que atendem à condição
+const baratos = produtos.filter(p => p.preco < 200);
+// Output: Teclado e Mouse
+// 3. find(): Retorna o PRIMEIRO elemento que atende à condição (ou undefined)
+const monitor = produtos.find(p => p.id === 3);
+// 4. forEach(): Executa uma função para cada elemento (sem retornar nada)
+produtos.forEach(p => console.log(`${p.nome}: R$ ${p.preco}`));
+// 5. reduce(): Acumula os valores do array em um único resultado
+const totalCarrinho = produtos.reduce((acumulador, p) => acumulador + p.preco, 0);
+// Output: 1130
+10. Manipulação do DOM (Document Object Model)
+O DOM é a representação em árvore do HTML da página. O JavaScript pode acessar e modificar dinamicamente
+essa estrutura.
+// Seleção de Elementos
+const titulo = document.querySelector("#titulo-principal");
+const botoes = document.querySelectorAll(".btn");
+// Alteração de Conteúdo e Estilos
+titulo.textContent = "Novo Título Atualizado via JS";
+titulo.style.color = "#2980b9";
+// Manipulação de Classes CSS
+titulo.classList.add("ativo");
+titulo.classList.remove("escondido");
+titulo.classList.toggle("destaque");
+11. Eventos (Events)
+Eventos permitem responder a interações do usuário, como cliques, digitação, envio de formulários e movimento
+do mouse.
+const botao = document.querySelector("#btn-enviar");
+// Adicionando um escutador de eventos (EventListener)
+botao.addEventListener("click", (event) => {
+    event.preventDefault(); // Impede o comportamento padrão de recarregar a página
+    console.log("Botão clicado com sucesso!");
+});
+Guia de Estudos JavaScript - FrontendPágina 5 de 7
+
+12. JSON (JavaScript Object Notation)
+Formato leve de troca de dados. O JavaScript possui métodos para converter objetos para JSON e vice-versa.
+const dev = { nome: "Lucas", nivel: "Pleno" };
+// JSON.stringify(): Converte Objeto JS -> String JSON (Envio para API)
+const jsonString = JSON.stringify(dev);
+console.log(jsonString); // '{"nome":"Lucas","nivel":"Pleno"}'
+// JSON.parse(): Converte String JSON -> Objeto JS (Recebimento de API)
+const objetoDev = JSON.parse(jsonString);
+console.log(objetoDev.nome); // "Lucas"
+13. Promises e Assincronismo
+Uma  **Promise**  representa  um  valor  que  pode  estar  disponível  agora,  no  futuro  ou  nunca  (operações
+assíncronas como chamadas de API).
+const buscarDados = () => {
+    return new Promise((resolve, reject) => {
+        const sucesso = true;
+        setTimeout(() => {
+            if (sucesso) resolve({ status: 200, data: "Sucesso" });
+            else reject("Erro ao buscar dados");
+        }, 1000);
+    });
+};
+// Consumindo com .then() e .catch()
+buscarDados()
+    .then(resposta => console.log(resposta))
+    .catch(erro => console.error(erro));
+14. Async / Await ⭐
+Introduzido no ES2017, a sintaxe async/await torna o código assíncrono mais limpo, legível e parecido com
+código síncrono.
+Guia de Estudos JavaScript - FrontendPágina 6 de 7
+
+// Função assíncrona para buscar dados de uma API usando fetch()
+async function carregarUsuarios() {
+    try {
+        const resposta = await fetch("https://jsonplaceholder.typicode.com/users");
+        if (!resposta.ok) {
+            throw new Error(`Erro na requisição: ${resposta.status}`);
+        }
+        const usuarios = await resposta.json();
+        console.log("Usuários carregados:", usuarios);
+    } catch (erro) {
+        console.error("Falha ao carregar usuários:", erro.message);
+    }
+}
+// Chamada da função
+carregarUsuarios();
+Guia de Estudos JavaScript - FrontendPágina 7 de 7

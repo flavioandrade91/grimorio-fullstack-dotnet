@@ -1,0 +1,200 @@
+
+
+FRONTEND DEVELOPER ROADMAP
+4. Guia Explicativo de TypeScript
+Aprenda o superset tipado do JavaScript: tipos estáticos, interfaces, generics, POO e módulos.
+ Sobre este guia
+Este guia foi elaborado para garantir o domínio total dos conceitos de TypeScript solicitados no roadmap. Ele aborda
+desde tipagem básica e inferência até abstrações avançadas como Generics, modificadores de acesso, herança e
+assincronismo tipado. 
+1. Tipos Básicos (Types)
+O  TypeScript  adiciona  tipagem  estática  ao  JavaScript.  Ao  definir  explicitamente  o  tipo  de  uma  variável,  o
+compilador detecta erros em tempo de desenvolvimento antes da execução.
+// Tipos Primitivos Básicos
+const nome: string = "Lucas";
+const idade: number = 28;
+const ativo: boolean = true;
+// Tipos Especiais
+let valorQualquer: any = "Pode ser qualquer tipo (evitar uso)";
+let desconhecido: unknown = "Exige checagem antes do uso";
+function logMensagem(): void {
+    console.log("Função sem retorno útil");
+}
+function dispararErro(msg: string): never {
+    throw new Error(msg); // Nunca retorna um valor
+}
+2. Inferência de Tipos (Type Inference)
+O compilador do TypeScript é inteligente o suficiente para deduzir (inferir) o tipo de uma variável com base no valor
+inicial atribuído, reduzindo a necessidade de anotações redundantes.
+// O TypeScript infere automaticamente que 'linguagem' é do tipo string
+let linguagem = "TypeScript"; 
+// linguagem = 100; // Erro de Compilação: Type 'number' is not assignable to type 'string'.
+// Inferência em retornos de função
+function somar(a: number, b: number) {
+    return a + b; // O TypeScript infere que o retorno é 'number'
+}
+3. Tipagem de Arrays e Tuplas
+Arrays podem ser tipados indicando o tipo dos seus elementos. **Tuplas** permitem definir arrays com quantidade
+fixa de elementos e tipos específicos para cada posição.
+Guia de Estudos TypeScript - FrontendPágina 1 de 6
+
+// Array de Strings
+const linguagens: string[] = ["TypeScript", "JavaScript", "C#"];
+const numeros: Array = [10, 20, 30]; // Sintaxe com Generics
+// Tuplas (Array com estrutura rígida por posição)
+let usuarioTupla: [number, string, boolean];
+usuarioTupla = [1, "Ana Silva", true]; // [id, nome, ativo]
+// usuarioTupla = ["Ana", 1, true]; // Erro de Compilação!
+4. Tipagem de Objetos
+Objetos podem ser tipados declarando a estrutura de suas propriedades, definindo campos opcionais (`?`) ou
+somente leitura (`readonly`).
+const produto: {
+    readonly id: number;      // Imutável após inicialização
+    nome: string;
+    preco: number;
+    descricao?: string;       // Propriedade opcional
+} = {
+    id: 101,
+    nome: "Teclado Mecânico",
+    preco: 250.00
+};
+// produto.id = 102; // Erro: Cannot assign to 'id' because it is a read-only property.
+5 & 6. Interfaces vs Type Aliases
+Tanto `Interface` quanto `Type Alias` servem para definir contratos de dados. Interfaces são extensíveis (ideais
+para POO) e Type Aliases são excelentes para tipos primitivos, unions e tuplas.
+RecursoInterfaceType Alias
+Sintaxe
+interface Usuario { ... }type Usuario = { ... }
+Extensão
+Usa extendsUsa interseção &
+Declaração Múltipla (Merging)Mescla automaticamenteGera erro de duplicidade
+Uso IdealEstruturas de Objetos e POOUnions, Primitivos e Tuplas
+Guia de Estudos TypeScript - FrontendPágina 2 de 6
+
+// Exemplo de Interface
+interface Pessoa {
+    id: number;
+    nome: string;
+}
+interface Desenvolvedor extends Pessoa {
+    linguagemPrincipal: string;
+}
+// Exemplo de Type Alias
+type IdUsuario = number | string; // Union Tipo Primitivo
+type Endereco = {
+    rua: string;
+    cidade: string;
+};
+type DevFull = Pessoa & Endereco & { salario: number };
+7. Tipos de União (Union Types)
+Permite que uma variável receba valores de dois ou mais tipos distintos, aumentando a flexibilidade mantendo a
+segurança de tipo.
+// Variavel com Union Type
+let codigoStatus: number | string;
+codigoStatus = 200;       // OK
+codigoStatus = "404_NOT_FOUND"; // OK
+// Narrowing (Checagem de tipo em tempo de execução)
+function formatarCodigo(codigo: number | string): string {
+    if (typeof codigo === "number") {
+        return `CODE-${codigo.toFixed(0)}`;
+    }
+    return codigo.toUpperCase();
+}
+8. Tipagem de Funções
+O TypeScript exige/permite tipar os parâmetros de entrada e o valor retornado por uma função.
+// Assinatura de Função com parâmetro opcional e padrão
+const calcularDesconto = (preco: number, desconto: number = 0.1): number => {
+    return preco - (preco * desconto);
+};
+// Função recebendo callback tipado
+function executarOperacao(a: number, b: number, operacao: (x: number, y: number) => number): number {
+    return operacao(a, b);
+}
+console.log(executarOperacao(10, 5, (x, y) => x * y)); // 50
+Guia de Estudos TypeScript - FrontendPágina 3 de 6
+
+9, 10 & 11. Classes, Modificadores de Acesso e Herança
+A Orientação a Objetos no TypeScript inclui modificadores de acesso nativos (`public`, `private`, `protected`,
+`readonly`) e suporte a herança com `extends` e `super`.
+abstract class Funcionario {
+    // Modificadores no construtor (Sintaxe curta de inicialização)
+    constructor(
+        public readonly id: number,
+        protected nome: string,
+        private _salario: number
+    ) {}
+    abstract calcularBonus(): number;
+    get salario(): number {
+        return this._salario;
+    }
+}
+class Gerente extends Funcionario {
+    constructor(id: number, nome: string, salario: number, public departamento: string) {
+        super(id, nome, salario);
+    }
+    public calcularBonus(): number {
+        return this.salario * 0.2; // Acessa salário via getter público
+    }
+}
+const g = new Gerente(1, "Carlos", 8000, "TI");
+console.log(`Bônus do Gerente: R$ ${g.calcularBonus()}`);
+12. Generics ⭐
+Generics permitem criar componentes, funções e interfaces reutilizáveis que funcionam com diversos tipos
+mantendo a segurança de tipagem estática.
+Guia de Estudos TypeScript - FrontendPágina 4 de 6
+
+// Função Genérica com tipo parâmetro T
+function primeiroElemento(lista: T[]): T | undefined {
+    return lista.length > 0 ? lista[0] : undefined;
+}
+const num = primeiroElemento([10, 20, 30]); // Retorna number
+const str = primeiroElemento(["Ana", "Bia"]);       // Infere string
+// Interface Genérica para Respostas de API
+interface RespostaAPI {
+    status: number;
+    mensagem: string;
+    dados: TData;
+}
+type UsuarioDTO = { id: number; nome: string };
+const resposta: RespostaAPI = {
+    status: 200,
+    mensagem: "Sucesso",
+    dados: { id: 1, nome: "Lucas" }
+};
+13. Módulos (Import / Export)
+Organize o código em múltiplos arquivos exportando e importando tipos, interfaces, funções e classes.
+// Arquivo: types/usuario.ts
+export interface Usuario {
+    id: number;
+    nome: string;
+}
+export type StatusUsuario = "Ativo" | "Inativo";
+// Arquivo: app.ts
+import { Usuario, StatusUsuario } from "./types/usuario";
+const u: Usuario = { id: 1, nome: "Marcos" };
+const status: StatusUsuario = "Ativo";
+14. Async / Await Tipado
+Ao trabalhar com funções assíncronas, o retorno é sempre envelopado em uma `Promise`, onde `T` representa o
+tipo de dado resolvido.
+Guia de Estudos TypeScript - FrontendPágina 5 de 6
+
+interface Post {
+    userId: number;
+    id: number;
+    title: string;
+    body: string;
+}
+// Função Assíncrona com retorno Promise
+async function buscarPosts(): Promise {
+    const resposta = await fetch("https://jsonplaceholder.typicode.com/posts");
+    if (!resposta.ok) {
+        throw new Error("Erro ao carregar posts");
+    }
+    const posts: Post[] = await resposta.json();
+    return posts;
+}
+// Execução
+buscarPosts()
+    .then(posts => console.log(`Total de posts: ${posts.length}`))
+    .catch(err => console.error(err));
+Guia de Estudos TypeScript - FrontendPágina 6 de 6

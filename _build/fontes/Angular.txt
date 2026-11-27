@@ -1,0 +1,223 @@
+
+
+FRONTEND DEVELOPER ROADMAP
+5. Guia Explicativo de Angular
+Aprenda o framework robusto do Google: Componentes, Injeção de Dependências, RxJS, Roteamento e HTTP Interceptors.
+ Sobre este guia
+Este guia contempla todos os conceitos do ecossistema Angular do roadmap. Abrange a arquitetura baseada em
+Componentes e Templates, bindings, diretivas, serviços com Injeção de Dependência, formulários reativos,
+requisições HTTP e reatividade com RxJS e Interceptors. 
+1 & 2. Components & Templates
+O  Componente é o bloco fundamental de construção no Angular. Ele une a lógica TypeScript ao visual definido no
+Template HTML.
+// produto.component.ts
+import { Component } from '@angular/core';
+@Component({
+  selector: 'app-produto',
+  templateUrl: './produto.component.html',
+  styleUrls: ['./produto.component.css']
+})
+export class ProdutoComponent {
+  nomeProduto: string = 'Notebook Pro';
+  preco: number = 4500.00;
+}
+<!-- produto.component.html -->
+<div class="card">
+  <h2>{{ nomeProduto }}</h2>
+  <p>Preço: {{ preco | currency:'BRL' }}</p>
+</div>
+3 & 4. Data Binding & Event Binding
+O Angular suporta comunicação bidirecional e unidirecional entre a classe do componente e o template visual.
+Tipo de BindingSintaxeDireção / Descrição
+Interpolação
+{{ valor }}
+Componente ➔ Template (exibe variáveis)
+Property Binding
+[propriedade]="valor"
+Componente ➔ Elemento HTML (atribui atributos)
+Event Binding
+(evento)="metodo()"
+Template ➔ Componente (responde a cliques/açoes)
+Two-Way Binding
+[(ngModel)]="valor"
+Ambas as direções (sincronização automática)
+Guia de Estudos Angular - FrontendPágina 1 de 6
+
+<!-- Property Binding -->
+<button [disabled]="isCarregando">Salvar</button>
+<!-- Event Binding -->
+<button (click)="salvarDados()">Enviar</button>
+<!-- Two-Way Data Binding (Requer FormsModule) -->
+<input [(ngModel)]="nomeUsuario" placeholder="Digite seu nome">
+<p>Olá, {{ nomeUsuario }}!</p>
+5. Diretivas (Directives)
+Diretivas alteram a aparência ou o comportamento dos elementos no DOM. As principais categorias são Diretivas
+Estruturais (modificam a estrutura HTML) e Atributivas (alteram o estilo/comportamento).
+<!-- Diretiva Estrutural: *ngIf (Sintaxe clássica e nova sintaxe @if) -->
+<div *ngIf="usuarioAutenticado; else loginTemplate">
+  <p>Bem-vindo de volta!</p>
+</div>
+<ng-template #loginTemplate>
+  <p>Por favor, faça login.</p>
+</ng-template>
+<!-- Diretiva Estrutural: *ngFor -->
+<ul>
+  <li *ngFor="let item of listaItens; let i = index">
+    {{ i + 1 }} - {{ item.nome }}
+  </li>
+</ul>
+<!-- Diretiva Atributiva: ngClass / ngStyle -->
+<div [ngClass]="{'ativo': status === 'ON', 'inativo': status === 'OFF'}">
+  Status do Servidor
+</div>
+6. Pipes
+Pipes são funções utilizadas nos templates para transformar e formatar dados antes de sua exibição (como datas,
+moedas e textos) sem alterar o valor original.
+<!-- Pipes Nativos do Angular -->
+<p>{{ 'angular framework' | uppercase }}</p> <!-- ANGULAR FRAMEWORK -->
+<p>{{ 1250.5 | currency:'BRL':'symbol':'1.2-2' }}</p> <!-- R$ 1.250,50 -->
+<p>{{ dataAtual | date:'dd/MM/yyyy HH:mm' }}</p>
+<!-- Pipe Async (Inscreve-se automaticamente em Observables) -->
+<div *ngIf="usuario$ | async as usuario">
+  <p>{{ usuario.nome }}</p>
+</div>
+7 & 8. Services & Dependency Injection (Injeção de Dependências)
+Serviços centralizam regras de negócio e chamadas de dados, promovendo reuso. A Injeção de Dependências
+(DI) do Angular fornece automaticamente instâncias de serviços onde forem solicitadas.
+Guia de Estudos Angular - FrontendPágina 2 de 6
+
+// logger.service.ts
+import { Injectable } from '@angular/core';
+@Injectable({
+  providedIn: 'root' // Disponível em toda a aplicação (Singleton)
+})
+export class LoggerService {
+  log(mensagem: string): void {
+    console.log(`[LOG]: ${mensagem}`);
+  }
+}
+// home.component.ts (Consumindo o serviço via Construtor ou inject())
+import { Component } from '@angular/core';
+import { LoggerService } from './logger.service';
+@Component({ selector: 'app-home', template: `<button (click)="executar()">Ação</button>` })
+export class HomeComponent {
+  constructor(private logger: LoggerService) {} // Injeção de Dependência
+  executar(): void {
+    this.logger.log('Botão acionado na Home!');
+  }
+}
+9. Roteamento (Routing)
+O módulo de rotas (RouterModule) permite a navegação entre diferentes visões sem recarregar a página (Single
+Page Application - SPA).
+// app-routing.module.ts
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { HomeComponent } from './home/home.component';
+import { DetalheComponent } from './detalhe/detalhe.component';
+const routes: Routes = [
+  { path: '', component: HomeComponent },
+  { path: 'detalhe/:id', component: DetalheComponent },
+  { path: '**', redirectTo: '' } // Rota de fallback
+];
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {}
+10 & 11. Forms & Validation (Template-driven vs Reactive Forms)
+O Angular oferece duas abordagens para formulários: **Reactive Forms** (mais robusto, escalável e fácil de testar)
+e **Template-driven Forms**.
+Guia de Estudos Angular - FrontendPágina 3 de 6
+
+// cadastro.component.ts (Reactive Forms com Validação)
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+@Component({ selector: 'app-cadastro', templateUrl: './cadastro.component.html' })
+export class CadastroComponent implements OnInit {
+  meuFormularo!: FormGroup;
+  constructor(private fb: FormBuilder) {}
+  ngOnInit(): void {
+    this.meuFormularo = this.fb.group({
+      email: ['', [Validators.required, Validators.email]],
+      senha: ['', [Validators.required, Validators.minLength(6)]]
+    });
+  }
+  onSubmit(): void {
+    if (this.meuFormularo.valid) {
+      console.log('Dados do Formulário:', this.meuFormularo.value);
+    }
+  }
+}
+12 & 13. HTTP Client (GET, POST, PUT, DELETE)
+O  HttpClientModule  simplifica a comunicação com APIs REST externas, retornando **Observables** por
+padrão.
+Guia de Estudos Angular - FrontendPágina 4 de 6
+
+// usuario.service.ts
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+export interface Usuario { id: number; nome: string; email: string; }
+@Injectable({ providedIn: 'root' })
+export class UsuarioService {
+  private apiUrl = 'https://api.exemplo.com/usuarios';
+  constructor(private http: HttpClient) {}
+  getUsuarios(): Observable {
+    return this.http.get(this.apiUrl);
+  }
+  criarUsuario(usuario: Omit): Observable {
+    return this.http.post(this.apiUrl, usuario);
+  }
+  atualizarUsuario(id: number, usuario: Usuario): Observable {
+    return this.http.put(`${this.apiUrl}/${id}`, usuario);
+  }
+  deletarUsuario(id: number): Observable {
+    return this.http.delete(`${this.apiUrl}/${id}`);
+  }
+}
+14 & 15. Observables & RxJS ⭐
+RxJS é a biblioteca reativa do Angular para lidar com eventos assíncronos e fluxos de dados em tempo real
+utilizando Observables e operadores pipes.
+Guia de Estudos Angular - FrontendPágina 5 de 6
+
+import { Component, OnInit } from '@angular/core';
+import { Subject, of } from 'rxjs';
+import { debounceTime, distinctUntilChanged, switchMap, catchError } from 'rxjs/operators';
+import { UsuarioService } from './usuario.service';
+@Component({ selector: 'app-busca', template: `...` })
+export class BuscaComponent implements OnInit {
+  private termoBusca$ = new Subject();
+  constructor(private usuarioService: UsuarioService) {}
+  ngOnInit(): void {
+    this.termoBusca$.pipe(
+      debounceTime(300),                   // Aguarda 300ms de pausa na digitação
+      distinctUntilChanged(),              // Só dispara se o termo mudar
+      switchMap(termo => this.usuarioService.getUsuarios()) // Cancela requisição anterior
+    ).subscribe(resultados => console.log(resultados));
+  }
+  onDigitar(termo: string): void {
+    this.termoBusca$.next(termo);
+  }
+}
+16. HTTP Interceptors
+Interceptors   funcionam   como   middleware   para   requisições/respostas   HTTP,   permitindo   injetar   tokens   de
+autenticação (JWT) ou tratar erros globalmente.
+// auth.interceptor.ts
+import { Injectable } from '@angular/core';
+import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent } from '@angular/common/http';
+import { Observable } from 'rxjs';
+@Injectable()
+export class AuthInterceptor implements HttpInterceptor {
+  intercept(req: HttpRequest, next: HttpHandler): Observable> {
+    const token = localStorage.getItem('token_jwt');
+    // Clona a requisição e injeta o cabeçalho Authorization se o token existir
+    if (token) {
+      const reqClonada = req.clone({
+        setHeaders: { Authorization: `Bearer ${token}` }
+      });
+      return next.handle(reqClonada);
+    }
+    return next.handle(req);
+  }
+}
+Guia de Estudos Angular - FrontendPágina 6 de 6

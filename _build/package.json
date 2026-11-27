@@ -1,0 +1,19 @@
+{
+  "name": "grimorio-build",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Pipeline para montar o Grimório do Desenvolvedor Full Stack (Markdown -> HTML -> PDF)",
+  "scripts": {
+    "extrair": "node extrair-pdfs.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "highlight.js": "^11.12.0",
+    "markdown-it": "^14.3.3",
+    "pagedjs": "^0.4.3",
+    "pdf-parse": "^1.1.1",
+    "pdfjs-dist": "^3.11.174",
+    "puppeteer-core": "^23.11.1"
+  }
+}

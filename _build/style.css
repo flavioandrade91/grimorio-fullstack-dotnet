@@ -1,0 +1,404 @@
+/* =========================================================
+   Livro didático — folha de estilo (HTML na tela e PDF A4 via Chrome)
+   Mídia "print": PDF A4 paginado pelo próprio Chrome.
+   Mídia "screen": coluna de leitura responsiva (bloco no fim do arquivo).
+   ========================================================= */
+
+:root {
+  --pergaminho: #fdfaf3;
+  --tinta: #2b2118;
+  --tinta-suave: #5c4f40;
+  --roxo: #3b2a63;
+  --roxo-claro: #5b3a8c;
+  --ouro: #b8860b;
+  --ouro-claro: #e9d9a6;
+  --linha: #dccfae;
+  --codigo-bg: #1e1e2e;
+  --codigo-fg: #cdd6f4;
+  --fonte-texto: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  --fonte-titulo: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --fonte-codigo: 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  --fonte-ui: 'Segoe UI', 'Segoe UI Emoji', Calibri, sans-serif;
+}
+
+/* ---------- Páginas (PDF) ---------- */
+@page {
+  size: A4;
+  margin: 24mm 20mm 24mm 20mm;
+  background: var(--pergaminho);
+  @top-left {
+    font: 8pt var(--fonte-titulo);
+    color: #8a7a5a;
+    letter-spacing: 0.04em;
+  }
+  @top-right {
+    font: italic 8pt var(--fonte-titulo);
+    color: #8a7a5a;
+  }
+  @bottom-center {
+    content: counter(page);
+    font: 9pt var(--fonte-titulo);
+    color: #8a7a5a;
+  }
+}
+@page capa {
+  margin: 0;
+  background: #0f0d24;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+@page parte {
+  margin: 0;
+  background: #0f0d24;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+html { font-size: 10.5pt; }
+body {
+  margin: 0;
+  background: var(--pergaminho);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- Capa ---------- */
+.capa {
+  page: capa;
+  width: 210mm;
+  height: 296mm;
+  box-sizing: border-box;
+  padding: 30mm 22mm;
+  background: radial-gradient(circle at 50% 28%, #34306b 0%, #1a1738 55%, #0f0d24 100%);
+  color: #f3e3b0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  break-after: page;
+}
+.capa-orn { font-size: 20pt; letter-spacing: 0.6em; color: var(--ouro); margin-bottom: 12mm; }
+.capa-escudo { width: 46mm; height: 46mm; margin-bottom: 12mm; }
+.capa h1 {
+  font: 700 34pt/1.15 var(--fonte-titulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 6mm;
+  color: #f6e7b8;
+}
+.capa-sub { font: italic 14pt/1.4 var(--fonte-titulo); color: #d9c78f; margin-bottom: 10mm; }
+.capa-trilha { font: 10pt var(--fonte-ui); letter-spacing: 0.18em; text-transform: uppercase; color: #b8a8e8; }
+.capa-rodape { margin-top: 24mm; font: 9pt var(--fonte-ui); color: #8f86b8; letter-spacing: 0.1em; }
+
+/* ---------- Créditos (ficha técnica, logo após a capa) ---------- */
+@page creditos {
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+.capa-autor { margin-top: 10mm; font: 600 11pt var(--fonte-ui); letter-spacing: 0.14em; text-transform: uppercase; color: #e6d7a3; }
+.creditos { break-before: page; text-align: center; padding-top: 38mm; }
+.cred-orn { font-size: 18pt; color: var(--ouro); margin-bottom: 8mm; }
+.cred-titulo { font: 700 22pt/1.2 var(--fonte-titulo); color: var(--roxo); }
+.cred-sub { font: italic 12pt var(--fonte-titulo); color: var(--tinta-suave); margin: 2mm 0 12mm; }
+.cred-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; max-width: 120mm; margin: 0 auto 10mm; text-align: left; font-size: 10.5pt; }
+.cred-lista dt { text-align: right; font: 600 9pt var(--fonte-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ouro); padding-top: 1pt; }
+.cred-lista dd { margin: 0; }
+.cred-direitos { font-size: 10pt; color: var(--tinta-suave); margin: 0 0 10mm; }
+.cred-bloco { max-width: 120mm; margin: 0 auto 8mm; font-size: 10pt; }
+.cred-bloco ul { list-style: none; padding: 0; margin: 0; }
+.cred-bloco li { margin-bottom: 1.2mm; }
+.cred-rotulo { font: 600 9pt var(--fonte-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ouro); margin-bottom: 2mm; }
+.creditos p, .creditos li { text-align: center; }
+.cred-ia { padding-top: 5mm; border-top: 0.6pt solid var(--linha); }
+.cred-ia p { margin: 0 0 2mm; font-size: 10pt; line-height: 1.5; }
+
+/* ---------- Sumário ---------- */
+.toc { break-before: page; }
+.toc h1 {
+  font: 700 26pt var(--fonte-titulo);
+  color: var(--roxo);
+  margin: 0 0 8mm;
+  border-bottom: 2pt solid var(--ouro);
+  padding-bottom: 3mm;
+}
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0; }
+.toc a { color: inherit; text-decoration: none; display: flex; align-items: baseline; }
+.toc .t-txt { flex: 0 1 auto; }
+.toc .ld { flex: 1 1 auto; border-bottom: 0.6pt dotted #c9bb95; margin: 0 1.5mm; transform: translateY(-1pt); min-width: 4mm; }
+.toc .pg { flex: 0 0 auto; font-family: var(--fonte-titulo); }
+.toc .t-parte {
+  margin-top: 5mm;
+  font: 700 11.5pt var(--fonte-titulo);
+  color: var(--roxo-claro);
+  break-after: avoid;
+}
+.toc .t-parte small { font: italic 9pt var(--fonte-titulo); color: var(--tinta-suave); margin-left: 4pt; }
+.toc .t-cap { font: 600 10.5pt var(--fonte-titulo); margin-top: 1.6mm; padding-left: 4mm; }
+.toc .t-sec { font: 8.8pt/1.35 var(--fonte-texto); color: var(--tinta-suave); padding-left: 12mm; }
+.toc .t-sec .pg { font-size: 8.4pt; }
+.toc .t-apendice { font: 600 10.5pt var(--fonte-titulo); margin-top: 1.6mm; padding-left: 4mm; }
+
+/* ---------- Divisória de Parte ---------- */
+.parte {
+  page: parte;
+  break-before: page;
+  break-after: page;
+  width: 210mm;
+  height: 296mm;
+  box-sizing: border-box;
+  padding: 30mm 24mm;
+  background: radial-gradient(circle at 50% 32%, #34306b 0%, #1a1738 55%, #0f0d24 100%);
+  color: #f3e3b0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.parte-orn { font-size: 16pt; letter-spacing: 0.6em; color: var(--ouro); margin-bottom: 10mm; }
+.parte-num { font: 600 11pt var(--fonte-ui); letter-spacing: 0.4em; text-transform: uppercase; color: #b8a8e8; }
+.parte-title { font: 700 32pt/1.15 var(--fonte-titulo); margin: 6mm 0 3mm; color: #f6e7b8; }
+.parte-sub { font: italic 15pt var(--fonte-titulo); color: #d9c78f; }
+.parte-nivel {
+  margin-top: 9mm;
+  padding: 2mm 8mm;
+  border: 1.2pt solid var(--ouro);
+  border-radius: 20mm;
+  font: 600 10pt var(--fonte-ui);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ouro-claro);
+}
+.parte-desc { max-width: 120mm; margin-top: 12mm; font: italic 11pt/1.55 var(--fonte-titulo); color: #cfc3f0; }
+
+/* ---------- Capítulos ---------- */
+.capitulo, .apendice { break-before: page; }
+.cap-header { margin-bottom: 8mm; padding-bottom: 4mm; border-bottom: 2pt solid var(--ouro); }
+.cap-kicker { font: 600 9pt var(--fonte-ui); letter-spacing: 0.3em; text-transform: uppercase; color: var(--ouro); }
+.cap-title {
+  font: 700 27pt/1.15 var(--fonte-titulo);
+  color: var(--roxo);
+  margin: 2mm 0 1mm;
+}
+.cap-sub { font: italic 13pt var(--fonte-titulo); color: var(--tinta-suave); }
+
+h2 {
+  font: 700 16pt/1.25 var(--fonte-titulo);
+  color: var(--roxo);
+  margin: 9mm 0 3mm;
+  padding-bottom: 1.5mm;
+  border-bottom: 0.6pt solid var(--linha);
+  break-after: avoid;
+}
+h2 .h-num { color: var(--ouro); margin-right: 5pt; }
+h3 {
+  font: 700 12pt/1.3 var(--fonte-titulo);
+  color: var(--roxo-claro);
+  margin: 6mm 0 2mm;
+  break-after: avoid;
+}
+h4 { font: 700 10.5pt var(--fonte-titulo); color: var(--roxo-claro); margin: 4mm 0 1mm; break-after: avoid; }
+
+p { margin: 0 0 2.6mm; orphans: 3; widows: 3; text-align: left; }
+strong { color: #1d1530; }
+a { color: var(--roxo-claro); }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1.2mm; }
+li > p { margin-bottom: 1.2mm; }
+hr { border: 0; border-top: 0.6pt solid var(--linha); margin: 6mm 0; }
+
+/* código */
+code {
+  overflow-wrap: anywhere;
+  font-family: var(--fonte-codigo);
+  font-size: 0.86em;
+  background: #f1e9d3;
+  color: #7a2e5a;
+  padding: 0.3pt 2.2pt;
+  border-radius: 2pt;
+}
+pre.code {
+  position: relative;
+  margin: 3mm 0 4mm;
+  padding: 3.2mm 4mm;
+  background: var(--codigo-bg);
+  color: var(--codigo-fg);
+  border-radius: 2.5mm;
+  font-family: var(--fonte-codigo);
+  font-size: 8.2pt;
+  font-weight: 400;
+  font-variant-ligatures: none;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  break-inside: auto;
+}
+pre.code[data-lang]:not([data-lang=""])::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 1mm;
+  right: 2.5mm;
+  font: 7pt var(--fonte-ui);
+  color: #7f849c;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+pre.code code {
+  background: none; color: inherit; padding: 0; font-size: inherit;
+  border-radius: 0; font-weight: 400; font-variant-ligatures: none;
+}
+
+/* realce de sintaxe (tema próprio, estilo "noite") */
+.hljs-comment, .hljs-quote { color: #7f849c; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag, .hljs-meta .hljs-keyword { color: #cba6f7; }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-variable { color: #a6e3a1; }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: #fab387; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: #89b4fa; }
+.hljs-title.class_, .hljs-type, .hljs-built_in, .hljs-class .hljs-title { color: #f9e2af; }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property, .hljs-params { color: #89dceb; }
+.hljs-name, .hljs-tag, .hljs-selector-class, .hljs-selector-id, .hljs-deletion { color: #f38ba8; }
+.hljs-meta, .hljs-subst, .hljs-operator, .hljs-punctuation { color: #bac2de; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+/* tabelas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3mm 0 5mm;
+  font-size: 9.2pt;
+  line-height: 1.4;
+  break-inside: avoid;
+}
+th {
+  background: var(--roxo);
+  color: #fff;
+  text-align: left;
+  padding: 1.8mm 2.4mm;
+  font-family: var(--fonte-ui);
+  font-size: 8.8pt;
+}
+td { overflow-wrap: anywhere; padding: 1.6mm 2.4mm; border-bottom: 0.5pt solid var(--linha); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f6f0df; }
+
+blockquote { margin: 3mm 0; padding: 1mm 4mm; border-left: 2pt solid var(--linha); color: var(--tinta-suave); }
+
+/* ---------- Blocos especiais ---------- */
+.callout {
+  margin: 4.5mm 0;
+  padding: 3mm 4.2mm 2mm;
+  border-left: 3pt solid var(--cor);
+  background: var(--fundo);
+  border-radius: 0 2mm 2mm 0;
+  --cor: var(--roxo-claro);
+  --fundo: #f1ebf8;
+  break-inside: avoid;
+}
+.callout > :last-child { margin-bottom: 1.2mm; }
+.callout-title {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  margin-bottom: 1.8mm;
+  font-family: var(--fonte-ui);
+  break-after: avoid;
+}
+.callout-ico { font-size: 11pt; }
+.callout-label {
+  font-size: 7.6pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cor);
+}
+.callout-name { font: 700 10.5pt var(--fonte-titulo); color: #1d1530; }
+.callout pre.code { font-size: 7.9pt; }
+.callout table { font-size: 8.8pt; }
+
+.callout-conto  { --cor: #a9770a; --fundo: #f8eed2; }
+.callout-conto p { font-style: italic; }
+.callout-dica   { --cor: #2a7a66; --fundo: #e6f3ee; }
+.callout-cuidado{ --cor: #b3402a; --fundo: #fbebe7; }
+.callout-roseta { --cor: #2f5d8c; --fundo: #e7eff8; }
+.callout-missao { --cor: #5b3a8c; --fundo: #f1ebf8; break-inside: auto; }
+.callout-loot   { --cor: #b8860b; --fundo: #fff5d1; }
+
+/* ---------- Apêndices ---------- */
+.gab-cap { margin-top: 8mm; }
+.gab-cap > h2 { margin-top: 8mm; }
+
+/* =========================================================
+   Leitura em tela (o HTML aberto no navegador)
+   Só vale em mídia "screen": o PDF é gerado em mídia "print" e não
+   sofre nenhuma mudança deste bloco. As margens da @page só existem
+   na impressão; na tela, o livro vira uma coluna central com a largura
+   de uma folha A4 e margens proporcionais à janela. Em janela estreita
+   (tablet, celular) a coluna ocupa 100% e nada força rolagem horizontal.
+   ========================================================= */
+@media screen {
+  :root { --margem-tela: clamp(18px, 6vw, 20mm); }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: #1c1940; }
+
+  /* capa, créditos, sumário, partes, capítulos e apêndices */
+  body > section, body > nav {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 12mm var(--margem-tela) 16mm;
+    background: var(--pergaminho);
+    overflow-wrap: break-word;
+  }
+  .capitulo, .apendice { border-top: 3pt solid var(--ouro); }
+
+  /* capa e divisórias: largura fluida, altura de "tela cheia" limitada à folha */
+  .capa, .parte {
+    width: 100%;
+    max-width: 210mm;
+    height: auto;
+    min-height: min(296mm, 100vh);
+    margin: 0 auto;
+    padding: 20mm var(--margem-tela);
+  }
+  .capa h1 { font-size: clamp(22pt, 7.2vw, 34pt); }
+  .parte-title { font-size: clamp(21pt, 6.8vw, 32pt); }
+  .parte-sub { font-size: clamp(12pt, 3.6vw, 15pt); }
+  .cap-title { font-size: clamp(20pt, 5.6vw, 27pt); overflow-wrap: break-word; }
+  .capa-orn { letter-spacing: 0.4em; }
+
+  /* sumário: na tela os títulos são links; número de página não faz sentido */
+  .toc .ld, .toc .pg { display: none; }
+  .toc a:hover .t-txt { text-decoration: underline; }
+
+  img, svg { max-width: 100%; }
+
+  /* código: espaços no fim da linha não "penduram" para fora da caixa
+     (com pre-wrap o Chrome os conta na largura e cria rolagem horizontal) */
+  pre.code { white-space: break-spaces; }
+
+  /* título de bloco é item flex: precisa poder encolher e quebrar palavra longa */
+  .callout-title { flex-wrap: wrap; }
+  .callout-name { min-width: 0; overflow-wrap: anywhere; }
+}
+
+@media screen and (max-width: 640px) {
+  /* tabelas largas rolam dentro da própria caixa, não empurram a página */
+  table { display: block; max-width: 100%; overflow-x: auto; }
+  /* palavras inteiras nas células; só o código inline continua quebrando em qualquer ponto */
+  th, td { overflow-wrap: normal; word-break: normal; }
+  td code { overflow-wrap: anywhere; }
+  .toc .t-sec { padding-left: 7mm; }
+  .toc .t-cap, .toc .t-apendice { padding-left: 2mm; }
+  .cred-lista { grid-template-columns: 1fr; }
+  .cred-lista dt { text-align: left; }
+}

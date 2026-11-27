@@ -1,0 +1,218 @@
+
+
+FRONTEND DEVELOPER ROADMAP
+1. Guia Explicativo de HTML5
+Aprenda e domine a estrutura fundamental do desenvolvimento Web com exemplos práticos de código.
+ Sobre este guia
+Este documento aborda detalhadamente todos os conceitos essenciais do HTML5 solicitados no seu plano de
+estudos. Cada tópico inclui explicação conceitual e snippets de código funcionais. 
+1. Estrutura Básica do HTML
+Todo documento HTML5 deve seguir uma estrutura padrão que indica ao navegador como interpretar a página
+corretamente. O arquivo inicia com a declaração do tipo de documento (<!DOCTYPE html>) seguida pelas tags
+fundamentais.
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Primeira Página</title>
+</head>
+<body>
+    <h1>Olá, Mundo!</h1>
+    <p>Esta é a estrutura base de um documento HTML5.</p>
+</body>
+</html>
+2. Tags e Elementos
+Um     elemento HTML  é composto por uma tag de abertura, o conteúdo e uma tag de fechamento (ex:
+<p>Conteúdo</p>). Existem também elementos autofechados (self-closing), que não possuem conteúdo textual
+interno, como <img>, <br> e <input>.
+<!-- Headings (Títulos de h1 a h6) -->
+<h1>Título Principal (Nível 1)</h1>
+<h2>Subtítulo (Nível 2)</h2>
+<h3>Seção Secundária (Nível 3)</h3>
+<!-- Parágrafos e Quebras -->
+<p>Este é um parágrafo de texto explicativo.<br>Esta linha continua abaixo após o br.</p>
+<!-- Elementos de Destaque -->
+<p>Texto em <strong>negrito importante</strong> e texto em <em>itálico com ênfase</em>.</p>
+3. Atributos
+Atributos fornecem informações e configurações adicionais aos elementos. Eles são sempre inseridos na tag de
+abertura no formato nome="valor".
+Guia de Estudos HTML5 - FrontendPágina 1 de 6
+
+<!-- Atributo lang (idioma), charset (codificação de caracteres) -->
+<a href="https://developer.mozilla.org" target="_blank" title="Ir para o site MDN">
+    Visitar MDN Web Docs
+</a>
+<!-- Atributo disabled e placeholder em um campo de entrada -->
+<input type="text" placeholder="Campo desabilitado" disabled>
+4. Links e Imagens
+Links são criados com a tag  <a>  (ancora) e imagens com a tag  <img>. Para imagens, o atributo  alt  é
+essencial para acessibilidade e leitores de tela.
+<!-- Link Externo abrindo em nova aba -->
+<a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Abrir Google</a>
+<!-- Link Interno (Âncora na mesma página) -->
+<a href="#secao-contato">Ir para Contato</a>
+<!-- Imagem com texto alternativo e dimensões -->
+<img src="logo-html.png" alt="Logotipo do HTML5 em laranja" width="150" height="150">
+5. Listas (Ordenadas e Não Ordenadas)
+O HTML oferece suporte a listas não ordenadas (<ul>), listas ordenadas (<ol>) e itens de lista (<li>).
+<!-- Lista Não Ordenada (Marcadores/Bullets) -->
+<h3>Tecnologias Frontend:</h3>
+<ul>
+    <li>HTML5</li>
+    <li>CSS3</li>
+    <li>JavaScript</li>
+</ul>
+<!-- Lista Ordenada (Numerada) -->
+<h3>Passos de Estudo:</h3>
+<ol>
+    <li>Aprender a estrutura HTML</li>
+    <li>Estilizar com CSS Flexbox e Grid</li>
+    <li>Adicionar interatividade com JS</li>
+</ol>
+6. Containers: Div e Span
+A <div> é um container genérico de nível de bloco (block-level), ocupando toda a largura disponível. O <span>
+é um container genérico em linha (inline), afetando apenas o espaço do seu conteúdo.
+Guia de Estudos HTML5 - FrontendPágina 2 de 6
+
+<!-- DIV: Bloco para agrupar elementos -->
+<div class="card">
+    <h3>Cartão de Conteúdo</h3>
+    <p>Este bloco é um container agrupado por uma Div.</p>
+</div>
+<!-- SPAN: Em linha para estilizar partes de um texto -->
+<p>Status do Servidor: <span style="color: green; font-weight: bold;">ONLINE</span></p>
+7. Identificadores: Class e ID
+Os atributos class e id são usados para identificar e agrupar elementos para estilização CSS ou manipulação
+via JavaScript.
+AtributoUsoUnicidadeExemplo de Seleção no CSS
+class
+Reutilizável em múltiplos elementos
+Pode se repetir na mesma
+página
+.minha-classe { color:
+blue; }
+id
+Identificador único para um elemento
+específico
+Deve ser único por página
+#meu-id { font-size: 18px;
+}
+<!-- Uso de Classes (Múltiplos elementos) -->
+<button class="btn btn-primary">Salvar</button>
+<button class="btn btn-secondary">Cancelar</button>
+<!-- Uso de ID (Elemento único) -->
+<header id="header-principal">
+    <h1>Cabeçalho Exclusivo</h1>
+</header>
+8. Tabelas
+Tabelas são utilizadas para exibir dados estruturados em linhas e colunas. Utilize as tags <table>, <thead>, 
+<tbody>, <tr> (row), <th> (header cell) e <td> (data cell).
+Guia de Estudos HTML5 - FrontendPágina 3 de 6
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Linguagem</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Carlos</td>
+            <td>TypeScript</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Ana</td>
+            <td>C# / .NET</td>
+        </tr>
+    </tbody>
+</table>
+9. Formulários, Inputs e Buttons
+O elemento  <form>  agrupa campos de entrada para coleta de dados do usuário. Os elementos  <input>
+assumem vários comportamentos baseados no atributo type.
+Guia de Estudos HTML5 - FrontendPágina 4 de 6
+
+<form action="/api/cadastro" method="POST">
+    <!-- Campo de Texto -->
+    <div>
+        <label for="nome">Nome Completo:</label>
+        <input type="text" id="nome" name="nome" placeholder="Ex: Maria Silva" required>
+    </div>
+    <!-- Campo de E-mail -->
+    <div>
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    <!-- Campo de Senha -->
+    <div>
+        <label for="senha">Senha:</label>
+        <input type="password" id="senha" name="senha" minlength="8" required>
+    </div>
+    <!-- Select / Dropdown -->
+    <div>
+        <label for="nivel">Nível de Experiência:</label>
+        <select id="nivel" name="nivel">
+            <option value="junior">Júnior</option>
+            <option value="pleno">Pleno</option>
+            <option value="senior">Sênior</option>
+        </select>
+    </div>
+    <!-- Checkbox e Radio Buttons -->
+    <div>
+        <input type="checkbox" id="termos" name="termos" required>
+        <label for="termos">Aceito os termos de uso</label>
+    </div>
+    <!-- Botões -->
+    <button type="submit">Cadastrar</button>
+    <button type="reset">Limpar Form</button>
+</form>
+10. HTML Semântico
+O HTML semântico introduz tags com significado estrutural claro para o navegador, motores de busca (SEO) e
+tecnologias assistivas (leitores de tela), substituindo o uso excessivo de <div> genéricas.
+Guia de Estudos HTML5 - FrontendPágina 5 de 6
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Página Semântica completa</title>
+</head>
+<body>
+    <!-- Cabeçalho Principal da Página -->
+    <header>
+        <h1>Blog de Tecnologia</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#artigos">Artigos</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Conteúdo Principal -->
+    <main>
+        <section id="artigos">
+            <h2>Artigos Recentes</h2>
+            <article>
+                <h3>Por que aprender HTML Semântico?</h3>
+                <p>Publicado em <time datetime="2026-08-11">11 de Agosto de 2026</time></p>
+                <p>O HTML semântico melhora o SEO e torna sua aplicação acessível...</p>
+            </article>
+        </section>
+        <!-- Barra Lateral / Conteúdo Relacionado -->
+        <aside>
+            <h3>Sobre o Autor</h3>
+            <p>Desenvolvedor Full Stack focado em web e acessibilidade.</p>
+        </aside>
+    </main>
+    <!-- Rodapé -->
+    <footer>
+        <p>© 2026 Guia de Estudos HTML5. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
+Guia de Estudos HTML5 - FrontendPágina 6 de 6
